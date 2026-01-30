@@ -1,0 +1,35 @@
+services:
+  chat-backend:
+    build:
+      context: .
+      dockerfile: backend-service/Dockerfile
+    container_name: chat-backend
+    ports:
+      - "8080:8080"
+    environment:
+      - NODE_ENV=production
+      - PORT=8080
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "nc", "-z", "localhost", "8080"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  chat-ui:
+    build:
+      context: .
+      dockerfile: frontend-app/Dockerfile
+      args:
+        - VITE_WS_URL=ws://localhost:8080
+    container_name: chat-ui
+    ports:
+      - "3000:80"
+    depends_on:
+      - chat-backend
+    restart: unless-stopped
+
+networks:
+  default:
+    name: chat-network
