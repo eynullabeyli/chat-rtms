@@ -1,6 +1,7 @@
 {
   "name": "frontend",
   "version": "0.1.0",
+  "packageManager": "pnpm@10.26.1",
   "private": true,
   "dependencies": {
     "@craco/craco": "^7.1.0",
@@ -44,5 +45,14 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "core-js",
+      "core-js-pure"
+    ]
+  },
+  "devDependencies": {
+    "eslint-config-react-app": "7.0.1"
   }
 }

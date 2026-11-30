@@ -82,7 +82,7 @@ This approach ensures:
 ### Prerequisites
 
 - Node.js 18+ 
-- npm 9+
+- pnpm 10+
 - Docker & Docker Compose (optional, for containerized deployment)
 
 ### Option 1: Local Development
@@ -92,18 +92,18 @@ This approach ensures:
 ```bash
 # Install backend dependencies
 cd backend-service
-npm install
+pnpm install
 
 # Install frontend dependencies
 cd ../frontend-app
-npm install
+pnpm install
 ```
 
 #### 2. Start the Backend
 
 ```bash
 cd backend-service
-npm run dev
+pnpm run dev
 ```
 
 The WebSocket server will start on `ws://localhost:8080`
@@ -114,7 +114,7 @@ In a new terminal:
 
 ```bash
 cd frontend-app
-npm start
+pnpm start
 ```
 
 The React app will start on `http://localhost:3000`
@@ -219,20 +219,20 @@ Defined in `shared/types.ts`:
 
 ```bash
 # Type checking (backend)
-cd backend-service && npm run typecheck
+cd backend-service && pnpm run typecheck
 
 # Type checking (frontend)
-cd frontend-app && npm run typecheck
+cd frontend-app && pnpm run typecheck
 ```
 
 ### Building for Production
 
 ```bash
 # Backend
-cd backend-service && npm run build
+cd backend-service && pnpm run build
 
 # Frontend
-cd frontend-app && npm run build
+cd frontend-app && pnpm run build
 ```
 
 ## 📄 License
